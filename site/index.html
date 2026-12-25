@@ -1,13 +1,32 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Test Report Lens</title><link rel="stylesheet" href="./style.css"><script defer src="./parser.js"></script><script defer src="./app.js"></script>
-</head><body><a class="skip" href="#report">Skip to report</a><main>
-<header><h1>Test Report Lens<span>.</span></h1><p>See which tests broke, grouped by suite, without uploading your report.</p></header>
-<section class="panel controls" aria-label="Report input"><div><label for="file">Open JUnit XML or .NET TRX</label><input id="file" type="file" accept=".xml,.trx,text/xml,application/xml"><p>Up to 2 MiB. Files stay in this tab.</p></div><div><p class="small-title">Try a synthetic report</p><div class="actions"><button id="junit" type="button">JUnit example</button><button id="trx" type="button">TRX example</button></div></div></section>
-<p id="error" role="alert" hidden></p>
-<section class="panel" id="report" tabindex="-1" aria-labelledby="report-title"><div class="report-head"><h2 id="report-title">Results</h2><span id="source"></span></div>
-<dl id="counts"></dl><h3>Failures by suite</h3><label for="query">Search failures</label><input id="query" type="search" maxlength="200" placeholder="Test name, suite, or message"><p id="result-status" role="status"></p><div id="groups"></div></section>
-<footer>Local-only viewer. Test classifications reflect report entries, not the overall outcome of the build.</footer>
+</head><body>
+<a class="skip" href="#report">Skip to report</a>
+<main class="sheet">
+  <header class="masthead"><span>GrappePie Lab</span><span>Test diagnostics / JUnit &amp; TRX</span></header>
+  <div class="title"><span class="registration" aria-hidden="true">✳</span><h1>Test Report Lens<span>.</span></h1><p>Find the tests that broke, grouped by suite. Read JUnit and .NET reports without sending your logs anywhere.</p></div>
+  <div class="spread">
+    <aside class="margin" aria-labelledby="input-title">
+      <h2 id="input-title">Source material</h2>
+      <label for="file">Open a report</label>
+      <input id="file" type="file" accept=".xml,.trx,text/xml,application/xml" aria-describedby="file-note">
+      <p id="file-note" class="note">JUnit XML or .NET TRX, up to 2 MiB. Files stay in this tab.</p>
+      <p id="error" role="alert" hidden></p>
+      <div class="samples"><h3>Examples</h3><p class="note">Start with synthetic test runs.</p>
+        <div class="actions"><button id="junit" type="button">JUnit example <span aria-hidden="true">↗</span></button><button id="trx" type="button">TRX example <span aria-hidden="true">↗</span></button></div>
+      </div>
+    </aside>
+    <section id="report" tabindex="-1" aria-labelledby="report-title">
+      <div class="report-head"><h2 id="report-title">Results</h2><span id="source"></span></div>
+      <dl id="counts"></dl>
+      <div class="fail-head"><h3>Failures by suite</h3><div><label for="query">Search failures</label><input id="query" type="search" maxlength="200" placeholder="Name, suite, or message"></div></div>
+      <p id="result-status" role="status"></p>
+      <div id="groups"></div>
+    </section>
+  </div>
+  <footer>Test classifications reflect report entries, not the overall outcome of the build.</footer>
 </main></body></html>

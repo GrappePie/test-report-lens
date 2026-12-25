@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
+<title id="title">Test Report Lens</title><desc id="desc">Editorial test reader with a vermilion outcome mark on warm paper.</desc>
+<path fill="#f8f0e3" d="M0 0h900v220H0z"/><path stroke="#251d17" d="M37 36h826M37 184h826"/><path fill="none" stroke="#982d1d" stroke-width="3" d="M44 78h28m-14-14v28m-10-24 20 20m0-20L48 88"/>
+<text x="37" y="147" fill="#251d17" font-family="Georgia, serif" font-size="63">Test Report Lens<tspan fill="#982d1d">.</tspan></text>
+<path d="M720 86h143m-143 25h143m-143 25h143m-143 25h143" stroke="#c9aa90"/><path d="m738 98 7 7 15-15m-20 45 15 14m0-14-15 14" stroke="#982d1d" stroke-width="3" fill="none"/>
+</svg>

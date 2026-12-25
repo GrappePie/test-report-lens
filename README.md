@@ -1,6 +1,10 @@
 # Test Report Lens
 
-[Open the browser demo](https://grappepie.github.io/test-report-lens/).
+![Test Report Lens wordmark](docs/wordmark.svg)
+
+**[Open the live report reader](https://grappepie.github.io/test-report-lens/)**
+
+Read the failures, not the whole XML file. Test Report Lens groups failing tests by suite and brings their messages forward in a local, searchable report. JUnit and .NET TRX are supported.
 
 Open index.html from a static server (for example, run `python -m http.server 8000 --directory site` here and visit `http://localhost:8000/`). The two synthetic examples show counts, suite groupings and searchable failure details. Import a local report with the file picker; the tool has no backend, network calls, persistent storage or external dependencies.
 
