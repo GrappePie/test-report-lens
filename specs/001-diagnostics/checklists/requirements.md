@@ -1,0 +1,2 @@
+- [x] Observable outcomes and negative cases defined per story
+- [x] Scope, compatibility, assumptions and integrations identified

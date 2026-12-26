@@ -1,0 +1,1 @@
+Preserve native DOM and add a CLI DOM adapter to avoid divergent XML mapping. Use Playwright test verdict plus result attempts, pytest stage durations in seconds and Mochawesome tests recursively. Keep original messages alongside normalized signatures. Release Lane requires one named check bound to explicit immutable identifiers.

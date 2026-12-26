@@ -1,0 +1,6 @@
+node_modules/
+.agents/
+.specify/*
+!.specify/memory/
+!.specify/feature.json
+.specify/memory/.constitution-template.json

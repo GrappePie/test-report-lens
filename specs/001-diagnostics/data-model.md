@@ -1,0 +1,1 @@
+Each run holds source metadata, warnings and cases with format, suite, test, outcome, nullable ms, retries, message, trace and output. Compare unique format/suite/test identities. Project saves are ordered snapshots.

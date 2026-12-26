@@ -1,0 +1,1 @@
+CLI analyze path or compare baseline current. YAML quality thresholds. Exit 0 accepted, 1 blocked, 2 invalid. Release Lane envelope contains service, commit, artifact and checks only. Never synthesize rollout or rollback.

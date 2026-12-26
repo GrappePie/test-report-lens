@@ -1,0 +1,6 @@
+quality:
+  min_pass_rate: 98
+  max_new_failures: 0
+  max_flaky_tests: 3
+  max_test_duration_ms: 5000
+  max_duration_regression_percent: 15

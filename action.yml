@@ -1,0 +1,46 @@
+name: Test Report Lens
+description: Analyze test reports and enforce QA thresholds
+inputs:
+  reports:
+    required: true
+    description: Current file or directory
+  baseline:
+    description: Previous file or directory
+  config:
+    description: Quality YAML file
+  comment:
+    description: Post numeric summary on same-repository pull requests
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - shell: bash
+      env:
+        CURRENT: ${{ inputs.reports }}
+        BASE: ${{ inputs.baseline }}
+        CONFIG: ${{ inputs.config }}
+        COMMENT: ${{ inputs.comment }}
+        PR: ${{ github.event.pull_request.number }}
+        HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -eu
+        dir=$(mktemp -d)
+        cp "$GITHUB_ACTION_PATH"/{package.json,package-lock.json,cli.js} "$dir/"
+        cp -r "$GITHUB_ACTION_PATH/site" "$dir/"
+        npm ci --prefix "$dir" --ignore-scripts --no-audit
+        args=(analyze "$CURRENT")
+        if [[ -n "$BASE" ]]; then args=(compare "$BASE" "$CURRENT"); fi
+        if [[ -n "$CONFIG" ]]; then args+=(--config "$CONFIG"); fi
+        code=0
+        node "$dir/cli.js" "${args[@]}" --format json --output "$dir/results.json" --summary "$dir/summary.md" || code=$?
+        if [[ -f "$dir/summary.md" ]]; then
+          cat "$dir/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$COMMENT" == true && -n "$PR" && "$HEAD_REPO" == "$GITHUB_REPOSITORY" ]]; then
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$dir/summary.md"
+          fi
+        fi
+        exit "$code"
